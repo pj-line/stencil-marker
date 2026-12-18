@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F5F1E8">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Inkline — แปลงภาพให้เป็นลายสเตนซิลสำหรับลอกลายสัก ปรับเส้น พิมพ์ขนาดจริง และบันทึกได้ในเบราว์เซอร์ของคุณ ไม่ต้องใช้เซิร์ฟเวอร์">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Inkline">
+  <title>Inkline — แปลงภาพเป็นลายสักพร้อมลอก</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/anuphan-thai.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <!-- Icon sprite -->
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-mark" viewBox="0 0 24 24"><path d="M12 2.2v19.6M2.2 12h19.6M5.1 5.1l13.8 13.8M18.9 5.1 5.1 18.9"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15.5V4.5"/><path d="M7.5 9 12 4.5 16.5 9"/><path d="M4.5 15.5v3a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-3"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5h2.6l1.5-2.2h7.8l1.5 2.2H20a1 1 0 0 1 1 1v8.6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.6" r="3.4"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m3.5 16.5 4.8-4.5 3.7 3.4 3-2.7 5.5 5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 9V4.5h10V9"/><path d="M7 17.5H5a1.5 1.5 0 0 1-1.5-1.5v-5A1.5 1.5 0 0 1 5 9.5h14a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5h-2"/><rect x="7" y="14" width="10" height="5.5" rx="1"/><circle cx="17.2" cy="12.4" r=".8" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.7 2.2c-.8.5-1.3 1-1.3 2"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-rotate-left" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-rotate-right" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9"/><path d="M4.5 4.5V9h4.5"/></symbol>
+    <symbol id="i-crop" viewBox="0 0 24 24"><path d="M7 3v14a2 2 0 0 0 2 2h12"/><path d="M3 7h14a2 2 0 0 1 2 2v12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4M8.2 13.2l7.6 4"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".9" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+  </svg>
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" aria-label="Inkline">
+        <span class="brand-mark"><svg class="ico ico-mark" aria-hidden="true"><use href="#i-mark"/></svg></span>
+        <span class="brand-word">inkline</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="pill-btn" id="newImageBtn" type="button" hidden>
+          <svg class="ico" aria-hidden="true"><use href="#i-image"/></svg>
+          <span>รูปใหม่</span>
+        </button>
+        <button class="icon-btn" id="helpBtn" type="button" aria-label="วิธีใช้งานและเคล็ดลับ">
+          <svg class="ico" aria-hidden="true"><use href="#i-help"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app">
+
+    <!-- ============ EMPTY / LANDING VIEW ============ -->
+    <section class="empty-view" id="emptyView" aria-labelledby="heroTitle">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow eyebrow-en"><span class="eyebrow-dot" aria-hidden="true"></span>TATTOO STENCIL MAKER</p>
+          <h1 class="hero-title" id="heroTitle">เปลี่ยนภาพให้เป็น<br><span class="hl">ลายสักพร้อมลอก</span></h1>
+          <p class="hero-lede">อัปโหลดภาพที่ชอบ แล้วเปลี่ยนเป็นเส้นสเตนซิลคมชัดในไม่กี่วินาที ปรับความหนาเส้นได้ตามใจ พร้อมพิมพ์ขนาดจริงสำหรับลอกลาย</p>
+        </div>
+
+        <div class="hero-action">
+          <div class="dropzone" id="dropZone">
+            <span class="reg-mark reg-tl" aria-hidden="true"></span>
+            <span class="reg-mark reg-tr" aria-hidden="true"></span>
+            <span class="reg-mark reg-bl" aria-hidden="true"></span>
+            <span class="reg-mark reg-br" aria-hidden="true"></span>
+            <div class="drop-icon" aria-hidden="true"><svg class="ico"><use href="#i-upload"/></svg></div>
+            <h2 class="drop-title" id="dropTitle">ลากภาพมาวางที่นี่</h2>
+            <p class="drop-sub" id="dropSub">หรือแตะเพื่อเลือกภาพจากอุปกรณ์</p>
+            <div class="drop-actions">
+              <button class="btn btn-accent" id="pickBtn" type="button">เลือกรูปภาพ</button>
+              <button class="btn btn-dark-ghost" id="cameraBtn" type="button">
+                <svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg>
+                <span>ถ่ายภาพ</span>
+              </button>
+            </div>
+            <p class="drop-formats">JPG · PNG · WEBP · HEIC</p>
+          </div>
+          <p class="privacy-line">
+            <svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>
+            <span>ประมวลผลในเครื่องคุณ 100% · รูปไม่ถูกอัปโหลดขึ้นเซิร์ฟเวอร์</span>
+          </p>
+        </div>
+      </div>
+
+      <section class="samples" aria-labelledby="samplesTitle">
+        <div class="section-head">
+          <h2 id="samplesTitle">ลองด้วยตัวอย่าง</h2>
+          <p>แตะเพื่อดูผลลัพธ์ทันที</p>
+        </div>
+        <div class="sample-row" id="sampleRow"></div>
+      </section>
+
+      <footer class="site-foot">
+        <span>INKLINE</span><span class="foot-dot">·</span><span>ทำงานในเบราว์เซอร์ของคุณ</span><span class="foot-dot">·</span><span>ใช้ได้แบบออฟไลน์</span>
+      </footer>
+    </section>
+
+    <!-- ============ STUDIO VIEW ============ -->
+    <section class="studio" id="studioView" aria-label="สตูดิโอแปลงลายสเตนซิล" hidden>
+      <div class="studio-grid">
+
+        <div class="preview-col">
+          <div class="preview-card">
+            <div class="preview-bar">
+              <div class="seg seg-dark" role="tablist" aria-label="มุมมองภาพ">
+                <button class="seg-btn is-active" type="button" role="tab" aria-selected="true" data-view="result">ผลลัพธ์</button>
+                <button class="seg-btn" type="button" role="tab" aria-selected="false" data-view="original">ต้นฉบับ</button>
+              </div>
+              <div class="zoom-group" role="group" aria-label="ซูมภาพ">
+                <button class="zoom-btn" id="zoomOut" type="button" aria-label="ซูมออก"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                <button class="zoom-value" id="zoomReset" type="button" aria-label="รีเซ็ตการซูมเป็นขนาดพอดี">100%</button>
+                <button class="zoom-btn" id="zoomIn" type="button" aria-label="ซูมเข้า"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button>
+              </div>
+            </div>
+            <div class="stage" id="stage" aria-label="พื้นที่แสดงตัวอย่างลายสเตนซิล">
+              <div class="sheet" id="sheet">
+                <canvas id="resultCanvas" aria-label="ลายสเตนซิลผลลัพธ์"></canvas>
+                <canvas id="originalCanvas" aria-label="ภาพต้นฉบับ"></canvas>
+              </div>
+              <div class="stage-hint" id="stageHint">ลากเพื่อเลื่อน · หุบนิ้วหรือเลื่อนล้อเพื่อซูม</div>
+              <div class="processing-chip" id="processingChip" role="status" aria-live="polite">
+                <span class="spinner" aria-hidden="true"></span><span id="processingText">กำลังปรับเส้น…</span>
+              </div>
+            </div>
+          </div>
+          <div class="file-row">
+            <div class="file-meta">
+              <svg class="ico" aria-hidden="true"><use href="#i-image"/></svg>
+              <span class="file-name" id="fileName">—</span>
+              <span class="meta-dot" aria-hidden="true">·</span>
+              <span class="file-dims" id="fileDims">—</span>
+            </div>
+            <button class="text-btn" id="cropBtn" type="button">
+              <svg class="ico" aria-hidden="true"><use href="#i-crop"/></svg><span>ครอป</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="controls-col">
+          <section class="panel controls-panel" aria-label="ปรับแต่งลายเส้น">
+            <div class="panel-head">
+              <h2 class="panel-title">สไตล์ลายเส้น</h2>
+              <button class="text-btn is-muted" id="resetStyleBtn" type="button">
+                <svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg><span>รีเซ็ต</span>
+              </button>
+            </div>
+
+            <div class="style-grid" role="radiogroup" aria-label="สไตล์ลายเส้น">
+              <button class="style-card is-active" type="button" role="radio" aria-checked="true" data-style="line">
+                <span class="ink-dot is-line" aria-hidden="true"></span>
+                <span class="style-name">เส้นสะอาด</span>
+              </button>
+              <button class="style-card" type="button" role="radio" aria-checked="false" data-style="balanced">
+                <span class="ink-dot is-balanced" aria-hidden="true"></span>
+                <span class="style-name">สมดุล</span>
+              </button>
+              <button class="style-card" type="button" role="radio" aria-checked="false" data-style="bold">
+                <span class="ink-dot is-bold" aria-hidden="true"></span>
+                <span class="style-name">สายดำ</span>
+              </button>
+            </div>
+            <p class="style-note" id="styleNote">โครงเส้นคมชัด เหมาะกับภาพถ่ายและลายเส้นละเอียด</p>
+
+            <div class="panel-rule" aria-hidden="true"></div>
+
+            <div class="sliders">
+              <div class="slider-row">
+                <div class="slider-head">
+                  <label for="detailRange">รายละเอียด</label>
+                  <output class="slider-out" id="detailOut" for="detailRange">50</output>
+                </div>
+                <input class="range" type="range" id="detailRange" min="0" max="100" step="1" value="50">
+                <div class="slider-ends" aria-hidden="true"><span>เรียบง่าย</span><span>ละเอียด</span></div>
+              </div>
+              <div class="slider-row">
+                <div class="slider-head">
+                  <label for="weightRange">ความหนาเส้น</label>
+                  <output class="slider-out" id="weightOut" for="weightRange">55</output>
+                </div>
+                <input class="range" type="range" id="weightRange" min="0" max="100" step="1" value="55">
+                <div class="slider-ends" aria-hidden="true"><span>บาง</span><span>หนา</span></div>
+              </div>
+              <div class="slider-row" id="inkRow" hidden>
+                <div class="slider-head">
+                  <label for="inkRange">เงาดำ</label>
+                  <output class="slider-out" id="inkOut" for="inkRange">50</output>
+                </div>
+                <input class="range" type="range" id="inkRange" min="0" max="100" step="1" value="50">
+                <div class="slider-ends" aria-hidden="true"><span>เบา</span><span>เข้ม</span></div>
+              </div>
+            </div>
+
+            <button class="more-toggle" id="moreToggle" type="button" aria-expanded="false" aria-controls="morePanel">
+              <span>ปรับแต่งเพิ่มเติม</span>
+              <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+            </button>
+            <div class="more-panel" id="morePanel" hidden>
+              <div class="more-inner">
+                <div class="option-row">
+                  <div class="option-copy">
+                    <span class="option-title">กลับด้านซ้าย–ขวา</span>
+                    <span class="option-sub">กระจกเงา สำหรับพิมพ์บนกระดาษสเตนซิล</span>
+                  </div>
+                  <button class="switch" id="flipSwitch" type="button" role="switch" aria-checked="false" aria-label="กลับด้านซ้ายขวา"><span class="switch-thumb"></span></button>
+                </div>
+                <div class="option-row">
+                  <div class="option-copy">
+                    <span class="option-title">หมุนภาพ</span>
+                    <span class="option-sub">หมุนทีละ 90 องศา</span>
+                  </div>
+                  <div class="rotate-group">
+                    <button class="icon-chip" id="rotateLeft" type="button" aria-label="หมุนซ้าย 90 องศา"><svg class="ico" aria-hidden="true"><use href="#i-rotate-left"/></svg></button>
+                    <button class="icon-chip" id="rotateRight" type="button" aria-label="หมุนขวา 90 องศา"><svg class="ico" aria-hidden="true"><use href="#i-rotate-right"/></svg></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="action-bar" id="actionBar">
+            <button class="btn btn-accent action-primary" id="saveBtn" type="button">
+              <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span>บันทึกภาพ</span>
+            </button>
+            <button class="btn btn-outline action-secondary" id="printBtn" type="button">
+              <svg class="ico" aria-hidden="true"><use href="#i-printer"/></svg><span>พิมพ์</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ SAVE DIALOG ============ -->
+  <dialog class="sheet-dialog" id="saveDialog" aria-labelledby="saveTitle">
+    <div class="dialog-card">
+      <div class="dialog-grab" aria-hidden="true"></div>
+      <button class="dialog-close" type="button" data-close-dialog aria-label="ปิด"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <p class="eyebrow">ส่งออกไฟล์</p>
+      <h2 class="dialog-title" id="saveTitle">บันทึกลายสเตนซิล</h2>
+
+      <div class="field">
+        <span class="field-label" id="formatLabel">รูปแบบไฟล์</span>
+        <div class="seg seg-light seg-wide" id="formatSeg" role="tablist" aria-labelledby="formatLabel">
+          <button class="seg-btn is-active" type="button" role="tab" aria-selected="true" data-format="png">PNG <small>คมชัด</small></button>
+          <button class="seg-btn" type="button" role="tab" aria-selected="false" data-format="jpg">JPG <small>ไฟล์เล็ก</small></button>
+        </div>
+      </div>
+
+      <div class="option-row option-card" id="transparentRow">
+        <div class="option-copy">
+          <span class="option-title">พื้นหลังโปร่งใส</span>
+          <span class="option-sub" id="transparentHint">เฉพาะเส้นหมึก ไม่มีพื้นสีขาว (PNG)</span>
+        </div>
+        <button class="switch" id="transparentSwitch" type="button" role="switch" aria-checked="false" aria-label="พื้นหลังโปร่งใส"><span class="switch-thumb"></span></button>
+      </div>
+
+      <div class="export-facts">
+        <div><span class="fact-label">ความละเอียด</span><span class="fact-value" id="exportDims">—</span></div>
+        <div><span class="fact-label">โหมดสี</span><span class="fact-value" id="exportColorMode">ขาว–ดำ</span></div>
+      </div>
+
+      <button class="btn btn-accent btn-block" id="downloadBtn" type="button">
+        <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span class="btn-label">ดาวน์โหลด PNG</span>
+      </button>
+      <button class="btn btn-ghost btn-block" id="shareBtn" type="button" hidden>
+        <svg class="ico" aria-hidden="true"><use href="#i-share"/></svg><span>แชร์ไปยังแอปอื่น</span>
+      </button>
+      <p class="dialog-note"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span>สร้างไฟล์ในเครื่องคุณ ไม่มีการอัปโหลด</span></p>
+    </div>
+  </dialog>
+
+  <!-- ============ PRINT DIALOG ============ -->
+  <dialog class="sheet-dialog" id="printDialog" aria-labelledby="printTitle">
+    <div class="dialog-card">
+      <div class="dialog-grab" aria-hidden="true"></div>
+      <button class="dialog-close" type="button" data-close-dialog aria-label="ปิด"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <p class="eyebrow">พิมพ์ลอกลาย</p>
+      <h2 class="dialog-title" id="printTitle">กำหนดขนาดจริง</h2>
+      <p class="dialog-lede">พิมพ์แล้วได้ลายขนาดตรงตามเซนติเมตร เพื่อวัดและลอกลายบนผิวได้ทันที</p>
+
+      <div class="size-fields">
+        <label class="size-field">
+          <span>กว้าง</span>
+          <span class="size-input-wrap">
+            <input id="printWidth" type="number" inputmode="decimal" min="2.5" max="40" step="0.5" value="15" autocomplete="off" aria-label="ความกว้าง (เซนติเมตร)">
+            <em>ซม.</em>
+          </span>
+        </label>
+        <span class="size-x" aria-hidden="true">×</span>
+        <label class="size-field is-readonly">
+          <span>สูง</span>
+          <span class="size-input-wrap">
+            <input id="printHeight" type="text" readonly tabindex="-1" value="18.3" aria-label="ความสูง (เซนติเมตร)">
+            <em>ซม.</em>
+          </span>
+        </label>
+      </div>
+
+      <div class="size-presets" role="group" aria-label="ขนาดสำเร็จรูป">
+        <button class="chip" id="fitPageBtn" type="button">พอดี 1 แผ่น</button>
+        <button class="chip" type="button" data-size="10">10 ซม.</button>
+        <button class="chip" type="button" data-size="15">15 ซม.</button>
+        <button class="chip" type="button" data-size="20">20 ซม.</button>
+      </div>
+
+      <div class="print-summary" id="printSummary">
+        <div class="paper-icon" aria-hidden="true"><span id="paperIconLabel">A4</span></div>
+        <div class="print-summary-copy">
+          <strong id="printSummaryTitle">1 แผ่น A4</strong>
+          <span id="printSummaryText">แนวตั้ง · 15.0 × 18.3 ซม. · พิมพ์จริง 100%</span>
+        </div>
+      </div>
+
+      <button class="btn btn-accent btn-block" id="doPrintBtn" type="button">
+        <svg class="ico" aria-hidden="true"><use href="#i-printer"/></svg><span class="btn-label">พิมพ์ / บันทึก PDF</span>
+      </button>
+      <p class="dialog-note"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span>ในหน้าต่างพิมพ์ เลือกกระดาษ A4 และตั้งมาตราส่วนเป็น 100%</span></p>
+    </div>
+  </dialog>
+
+  <!-- ============ CROP DIALOG ============ -->
+  <dialog class="sheet-dialog" id="cropDialog" aria-labelledby="cropTitle">
+    <div class="dialog-card">
+      <div class="dialog-grab" aria-hidden="true"></div>
+      <button class="dialog-close" type="button" data-close-dialog aria-label="ปิด"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <p class="eyebrow">จัดองค์ประกอบภาพ</p>
+      <h2 class="dialog-title" id="cropTitle">ครอปเฉพาะลาย</h2>
+      <div class="crop-area" id="cropArea">
+        <div class="crop-frame" id="cropFrame">
+          <canvas id="cropCanvas"></canvas>
+          <div class="crop-box" id="cropBox">
+            <span class="crop-line v1" aria-hidden="true"></span>
+            <span class="crop-line v2" aria-hidden="true"></span>
+            <span class="crop-line h1" aria-hidden="true"></span>
+            <span class="crop-line h2" aria-hidden="true"></span>
+            <span class="crop-handle" data-handle="nw" aria-hidden="true"></span>
+            <span class="crop-handle" data-handle="ne" aria-hidden="true"></span>
+            <span class="crop-handle" data-handle="sw" aria-hidden="true"></span>
+            <span class="crop-handle" data-handle="se" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+      <p class="crop-help">ลากกรอบเพื่อเลือกเฉพาะลายที่ต้องการ · ลากมุมเพื่อย่อหรือขยาย</p>
+      <div class="dialog-actions">
+        <button class="btn btn-outline" id="cropCancel" type="button">ยกเลิก</button>
+        <button class="btn btn-accent" id="cropApply" type="button">ใช้กรอบนี้</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ============ HELP DIALOG ============ -->
+  <dialog class="sheet-dialog" id="helpDialog" aria-labelledby="helpTitle">
+    <div class="dialog-card">
+      <div class="dialog-grab" aria-hidden="true"></div>
+      <button class="dialog-close" type="button" data-close-dialog aria-label="ปิด"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <p class="eyebrow">คู่มือฉบับย่อ</p>
+      <h2 class="dialog-title" id="helpTitle">จากภาพถ่าย สู่ลายพร้อมลอก</h2>
+
+      <ol class="steps">
+        <li>
+          <span class="step-no">01</span>
+          <div><strong>เลือกรูปหรือถ่ายภาพ</strong><p>ภาพทุกภาพถูกประมวลผลในเบราว์เซอร์ของคุณ ไม่มีการส่งขึ้นเซิร์ฟเวอร์</p></div>
+        </li>
+        <li>
+          <span class="step-no">02</span>
+          <div><strong>เลือกสไตล์แล้วปรับเส้น</strong><p>“เส้นสะอาด” สำหรับโครงเส้น, “สมดุล” เพิ่มเงาดำ และ “สายดำ” สำหรับงาน blackwork</p></div>
+        </li>
+        <li>
+          <span class="step-no">03</span>
+          <div><strong>บันทึกหรือพิมพ์ขนาดจริง</strong><p>บันทึกเป็น PNG โปร่งใส หรือพิมพ์ความกว้างเป็นเซนติเมตร ระบบจะแบ่งแผ่น A4 ให้อัตโนมัติเมื่อลายใหญ่เกินหนึ่งหน้า</p></div>
+        </li>
+      </ol>
+
+      <div class="help-tips">
+        <h3>เคล็ดลับให้ลายคมชัด</h3>
+        <ul>
+          <li>ครอปภาพให้เหลือเฉพาะลายก่อนปรับเส้น เพื่อตัดพื้นหลังที่ไม่ต้องการออก</li>
+          <li>ภาพพื้นหลังเรียบและคอนทราสต์ชัด จะได้เส้นที่สะอาดกว่า</li>
+          <li>พิมพ์ที่มาตราส่วน 100% และปิด “Fit to page” ในไดรเวอร์เครื่องพิมพ์</li>
+          <li>เปิด “กลับด้านซ้าย–ขวา” เมื่อต้องพิมพ์บนกระดาษสเตนซิล</li>
+        </ul>
+      </div>
+
+      <div class="install-card" id="installCard" hidden>
+        <div><strong>ติดตั้งเป็นแอป</strong><span>เปิดจากหน้าจอโฮมได้เหมือนแอปจริง ใช้ออฟไลน์ได้</span></div>
+        <button class="btn btn-outline btn-sm" id="installBtn" type="button">ติดตั้ง</button>
+      </div>
+
+      <button class="btn btn-dark btn-block" type="button" data-close-dialog>เข้าใจแล้ว</button>
+      <p class="dialog-note center">Inkline · ทำงานออฟไลน์ได้ · ไม่เก็บข้อมูลภาพของคุณ</p>
+    </div>
+  </dialog>
+
+  <!-- Hidden print area (visible only to the printer) -->
+  <div id="printRoot" aria-hidden="true"></div>
+  <style id="printPageStyle"></style>
+
+  <!-- Drop overlay -->
+  <div class="drop-overlay" id="dropOverlay" aria-hidden="true">
+    <div class="drop-overlay-card">
+      <svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>
+      <strong>ปล่อยภาพเพื่อแปลงเป็นลายสเตนซิล</strong>
+      <span>ภาพใหม่จะแทนที่ภาพเดิมในสตูดิโอ</span>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span id="toastText"></span>
+  </div>
+
+  <!-- Hidden inputs -->
+  <input type="file" id="fileInput" accept="image/*" hidden>
+  <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
+
+  <!-- App scripts -->
+  <script src="assets/js/engine.js" defer></script>
+  <script src="assets/js/samples.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

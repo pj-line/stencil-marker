@@ -4,7 +4,7 @@
  */
 'use strict';
 
-const VERSION = 'inkline-v1';
+const VERSION = 'inkline-v2';
 const PRECACHE = [
   './',
   'index.html',
